@@ -30,6 +30,9 @@ test('AI 数据探索：自然语言查询返回结果表', async ({ page }) => 
   await page.getByLabel('密码').fill('analyst123')
   await page.getByRole('button', { name: /登录/ }).click()
 
+  // 等待登录完成后再跳转，避免路由守卫在校验期间把未登录状态弹回 /login
+  await expect(page).toHaveURL(/\/dashboard/)
+
   await page.goto('/ai-explorer')
   const prompt = page.getByPlaceholder(/例如：过去 7 天/)
   await prompt.fill('过去 7 天请求吞吐量的每日趋势')
