@@ -1,0 +1,14 @@
+# 统一文本文件的行尾为 LF（避免 Windows/类 Unix 协作时的 CRLF 差异）
+* text=auto eol=lf
+
+# 二进制文件不进行文本规范化
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary

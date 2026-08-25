@@ -1,0 +1,57 @@
+# ---------------------------------------------------------------------------
+# AetherDeck — repository hygiene. No secrets, no machine-local state, ever.
+# ---------------------------------------------------------------------------
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+coverage/
+*.tsbuildinfo
+*.tsbuildinfo.*
+.vite/
+
+# Environment & secrets — real credentials are NEVER committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets/
+.credentials
+
+# Local dev artifacts
+.local/
+dev-appdata/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editors / OS
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+.DS_Store
+Thumbs.db
+
+# DSH harness workspace metadata
+.dsh/
+admin_system_prompt.txt
+
+# Test artifacts
+test-results/
+playwright-report/
+blob-report/

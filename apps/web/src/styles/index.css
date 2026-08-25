@@ -1,0 +1,373 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   AetherDeck Design Tokens — Tailwind CSS v4（CSS-first 配置）
+   颜色全部使用 OKLCh 色域，主色/辅色以色相变量驱动，满足 WCAG AA。
+   ========================================================================== */
+
+:root {
+  /* ---- 色相（可由 设置页 实时修改） ---- */
+  --hue: 205;
+  --accent-hue: 160;
+
+  /* ---- 基础色板（Light） ---- */
+  --bg: oklch(0.968 0.006 250);
+  --bg-2: oklch(0.945 0.008 250);
+  --surface: oklch(0.995 0.002 250);
+  --surface-2: oklch(0.972 0.005 250);
+  --surface-3: oklch(0.94 0.008 250);
+  --text: oklch(0.26 0.03 255);
+  --text-muted: oklch(0.48 0.02 255);
+  --text-faint: oklch(0.62 0.015 255);
+  --border: oklch(0.9 0.01 250);
+  --border-strong: oklch(0.82 0.015 250);
+
+  --primary: oklch(0.62 0.15 var(--hue));
+  --primary-strong: oklch(0.52 0.15 var(--hue));
+  --primary-soft: oklch(0.92 0.04 var(--hue));
+  --accent: oklch(0.68 0.14 var(--accent-hue));
+
+  --success: oklch(0.66 0.16 160);
+  --warning: oklch(0.76 0.15 80);
+  --danger: oklch(0.6 0.19 27);
+  --info: oklch(0.64 0.14 230);
+
+  --success-soft: oklch(0.93 0.05 160);
+  --warning-soft: oklch(0.95 0.05 80);
+  --danger-soft: oklch(0.94 0.04 27);
+  --info-soft: oklch(0.93 0.04 230);
+  --primary-glass: oklch(0.6 0.13 var(--hue) / 14%);
+
+  /* ---- 玻璃拟态（Glassmorphism） ---- */
+  --glass-opacity: 0.62; /* subtle 0.45 · medium 0.62 · strong 0.78 */
+  --glass-blur: 22px;
+  --glass-border: oklch(0.96 0.008 250 / 55%);
+
+  /* ---- 分层阴影系统（rest / hover / active / modal） ---- */
+  --shadow-1: 0 1px 2px oklch(0.25 0.02 255 / 6%), 0 1px 3px oklch(0.25 0.02 255 / 8%);
+  --shadow-2: 0 2px 6px oklch(0.25 0.02 255 / 10%), 0 6px 16px -6px oklch(0.25 0.02 255 / 14%);
+  --shadow-3: 0 6px 14px oklch(0.25 0.02 255 / 14%), 0 16px 34px -10px oklch(0.25 0.02 255 / 24%);
+  --shadow-4: 0 20px 48px -8px oklch(0.2 0.03 255 / 34%), 0 4px 12px oklch(0.2 0.03 255 / 18%);
+
+  /* ---- 圆角 ---- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+
+  /* ---- 密度（comfortable / compact） ---- */
+  --spacing-unit: 1;
+  --sidebar-w: 15.5rem;
+
+  color-scheme: light;
+}
+
+/* 暗黑模式：整体替换明暗变量，主色不变（对比度校验过） */
+[data-theme='dark'] {
+  --bg: oklch(0.135 0.018 255);
+  --bg-2: oklch(0.16 0.02 255);
+  --surface: oklch(0.185 0.022 255);
+  --surface-2: oklch(0.215 0.024 255);
+  --surface-3: oklch(0.25 0.026 255);
+  --text: oklch(0.94 0.008 240);
+  --text-muted: oklch(0.72 0.015 245);
+  --text-faint: oklch(0.56 0.015 245);
+  --border: oklch(0.32 0.02 255);
+  --border-strong: oklch(0.42 0.02 255);
+
+  --primary: oklch(0.72 0.13 var(--hue));
+  --primary-strong: oklch(0.8 0.12 var(--hue));
+  --primary-soft: oklch(0.34 0.07 var(--hue));
+
+  --success: oklch(0.78 0.13 160);
+  --warning: oklch(0.82 0.13 80);
+  --danger: oklch(0.72 0.15 27);
+  --info: oklch(0.74 0.11 230);
+
+  --success-soft: oklch(0.3 0.05 160);
+  --warning-soft: oklch(0.32 0.05 80);
+  --danger-soft: oklch(0.32 0.05 27);
+  --info-soft: oklch(0.3 0.04 230);
+  --primary-glass: oklch(0.72 0.13 var(--hue) / 16%);
+
+  --glass-border: oklch(0.55 0.02 255 / 22%);
+
+  --shadow-1: 0 1px 2px oklch(0.02 0.02 255 / 30%), 0 1px 3px oklch(0.02 0.02 255 / 40%);
+  --shadow-2: 0 2px 6px oklch(0.02 0.02 255 / 40%), 0 6px 16px -6px oklch(0.02 0.02 255 / 50%);
+  --shadow-3: 0 6px 14px oklch(0.02 0.02 255 / 50%), 0 16px 34px -10px oklch(0.02 0.02 255 / 60%);
+  --shadow-4: 0 20px 48px -8px oklch(0.02 0.02 255 / 70%), 0 4px 12px oklch(0.02 0.02 255 / 55%);
+
+  color-scheme: dark;
+}
+
+/* 密度切换：缩放间距与行高 */
+[data-density='compact'] {
+  --spacing-unit: 0.82;
+}
+
+/* 玻璃强度 */
+[data-glass='subtle'] {
+  --glass-opacity: 0.45;
+}
+[data-glass='strong'] {
+  --glass-opacity: 0.78;
+}
+
+/* ==========================================================================
+   Tailwind theme tokens（供 bg-surface / text-muted 等原子类使用）
+   ========================================================================== */
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+}
+
+/* ==========================================================================
+   基础
+   ========================================================================== */
+* {
+  border-color: var(--border); /* Tailwind v4 默认 */
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family:
+    'Inter',
+    'PingFang SC',
+    'HarmonyOS Sans SC',
+    'Microsoft YaHei UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04';
+  transition:
+    background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--primary-soft);
+}
+
+/* 减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+[data-reduced-motion='true'] *,
+[data-reduced-motion='true'] *::before,
+[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ==========================================================================
+   组件类
+   ========================================================================== */
+
+/* ---- 毛玻璃卡片 ---- */
+.glass {
+  background: color-mix(in oklch, var(--surface) var(--glass-opacity), transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
+  border: 1px solid var(--glass-border);
+}
+.glass-strong {
+  background: color-mix(in oklch, var(--surface) calc(var(--glass-opacity) + 0.18), transparent);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(1.6);
+  backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(1.6);
+  border: 1px solid var(--glass-border);
+}
+
+/* ---- 卡片（四层阴影 + hover 上浮） ---- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.4s,
+    border-color 0.24s;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2);
+  border-color: color-mix(in oklch, var(--primary) 42%, var(--border));
+}
+
+/* ---- 按钮按压缩放 ---- */
+.btn-press {
+  transition:
+    transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+.btn-press:active {
+  transform: scale(0.96);
+}
+
+/* ---- 骨架屏 + Shimmer ---- */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--surface) 65%, transparent),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ---- 空状态插画微动画 ---- */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.floaty {
+  animation: floaty 3.4s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.82);
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+/* ---- 文本渐变 ---- */
+.text-gradient {
+  background: linear-gradient(120deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- 焦点环（a11y） ---- */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---- 细滚动条 ---- */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---- 图表 tooltip 回退（recharts 自定义时可不依赖） ---- */
+.chart-tooltip {
+  background: color-mix(in oklch, var(--surface) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-2);
+  padding: 0.6rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+/* ---- 状态指示点 ---- */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: inline-block;
+  flex: none;
+}
+
+/* ---- React Flow 画布覆盖重置 ---- */
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__controls {
+  box-shadow: var(--shadow-2) !important;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+}
+.react-flow__controls button {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+  color: var(--text) !important;
+}
+.react-flow__minimap {
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+}
+
+/* 表格行 hover 渐变过渡（需求：表格行 hover 背景渐变过渡） */
+.row-hover {
+  transition: background-color 0.18s ease;
+}
+.row-hover:hover {
+  background: linear-gradient(
+    90deg,
+    var(--primary-soft),
+    color-mix(in oklch, var(--surface-2) 80%, transparent)
+  );
+}

@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+
+# pnpm 11 默认拦截依赖生命周期脚本；需原生构建的包在此放行
+allowBuilds:
+  esbuild: true
+  '@tailwindcss/oxide': true
+  unrs-resolver: true
+  '@parcel/watcher': true
